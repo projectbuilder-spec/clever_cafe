@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', 'Noto Sans Kannada', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F8F3;
+    color: #14261A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', 'Noto Sans Kannada', Georgia, serif;
+}
+
+.font-kannada {
+  font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Subtle botanical dot pattern */
+.bg-grain {
+  background-image: radial-gradient(rgba(20, 51, 32, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EAF2E6;
+}
+::-webkit-scrollbar-thumb {
+  background: #84B892;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #228B3B;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
