@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cafe-culture-api
+    name: clever-cafe-api
     runtime: node
     rootDir: server
     buildCommand: npm install && npm run build
