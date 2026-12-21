@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CalendarCheck, Clock, Gamepad2, ShoppingBag, Sparkles, Star, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Clock, Gamepad2, ShoppingBag, Star, UtensilsCrossed } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
@@ -132,78 +132,108 @@ export const Hero: React.FC<HeroProps> = ({ onOpenOrder, settings = {} }) => {
 
         {/* Right Bento Photo Collage */}
         <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-stretch">
-          {/* Main Tall Card */}
+          {/* Left Card: Pure Cafe Interior Photo */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="col-span-7 rounded-3xl overflow-hidden bg-white border border-[#143320]/10 shadow-xl flex flex-col"
+            className="col-span-7 rounded-3xl overflow-hidden bg-white border border-[#143320]/10 shadow-xl relative min-h-[340px] max-h-[420px]"
           >
-            <div className="relative flex-1 min-h-[260px]">
-              <img
-                src="/images/clever-interior-2.jpg"
-                alt="Clever Cafe Cozy Nature-Themed Interior"
-                className="w-full h-full object-cover"
-              />
-              <span className="absolute top-3 left-3 bg-[#143320]/90 text-[#F4C400] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                Dine-in · Drive-through · Delivery
-              </span>
-            </div>
-            <div className="p-4 flex items-center justify-between bg-white">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#228B3B] flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" /> {t('specialTag')}
-                </div>
-                <h3 className="font-display text-base font-bold text-[#14261A] mt-0.5">{featured1Name}</h3>
+            <img
+              src="/images/clever-interior-2.jpg"
+              alt="Clever Cafe Cozy Nature-Themed Interior"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0E2416]/85 via-[#0E2416]/35 to-transparent pointer-events-none" />
+            <span className="absolute top-3 left-3 bg-[#143320]/90 text-[#F4C400] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              Dine-in · Drive-through · Delivery
+            </span>
+            <div className="absolute bottom-3.5 left-4 right-4 text-white">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-[#4ADE80]">
+                {lang === 'kn' ? 'ಪ್ರಕೃತಿ-ಥೀಮ್ ವಾತಾವರಣ' : 'Nature-Themed Ambience'}
               </div>
-              <span className="px-3 py-1 rounded-xl bg-[#EAF2E6] text-[#143320] font-bold text-sm">
-                ₹{featured1Price}
-              </span>
+              <div className="font-display text-base font-bold leading-snug">
+                {lang === 'kn' ? 'ಕ್ಲೆವರ್ ಕೆಫೆ, ಶಿವಮೊಗ್ಗ' : 'Clever Cafe, Shivamogga'}
+              </div>
             </div>
           </motion.div>
 
-          {/* Right Stacked 2 Cards */}
-          <div className="col-span-5 flex flex-col gap-4">
+          {/* Right Column: Bestseller Dishes + Party Hall */}
+          <div className="col-span-5 flex flex-col gap-3.5 justify-between">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
-              className="rounded-3xl overflow-hidden bg-white border border-[#143320]/10 shadow-lg flex-1 flex flex-col"
+              transition={{ duration: 0.7, delay: 0.22 }}
+              onClick={() => scrollTo('menu')}
+              className="rounded-2xl overflow-hidden bg-white border border-[#143320]/10 shadow-md cursor-pointer hover:shadow-lg transition-shadow"
             >
               <img
-                src="/images/food-desserts.jpg"
-                alt={featured2Name}
-                className="w-full h-36 object-cover"
+                src="/images/food-wraps.jpg"
+                alt={featured1Name}
+                className="w-full h-24 object-cover"
               />
-              <div className="p-3.5 flex-1 flex flex-col justify-between">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#228B3B]">
-                  {t('bestsellerTag')}
+              <div className="p-3 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#228B3B]">
+                    {t('bestsellerTag')}
+                  </div>
+                  <div className="font-display text-xs sm:text-sm font-bold text-[#14261A] truncate">
+                    {featured1Name}
+                  </div>
                 </div>
-                <div className="font-display text-sm font-bold text-[#14261A] leading-snug mt-0.5">
-                  {featured2Name}
-                </div>
-                <div className="text-xs font-extrabold text-[#143320] mt-1">₹{featured2Price}</div>
+                <span className="text-xs font-extrabold text-[#143320] bg-[#EAF2E6] px-2.5 py-1 rounded-lg shrink-0">
+                  ₹{featured1Price}
+                </span>
               </div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="rounded-3xl bg-[#143320] text-white p-4 shadow-lg flex flex-col justify-between"
+              transition={{ duration: 0.7, delay: 0.28 }}
+              onClick={() => scrollTo('menu')}
+              className="rounded-2xl overflow-hidden bg-white border border-[#143320]/10 shadow-md cursor-pointer hover:shadow-lg transition-shadow"
             >
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#F4C400]">
-                3rd Floor Party Hall
+              <img
+                src="/images/food-desserts.jpg"
+                alt={featured2Name}
+                className="w-full h-24 object-cover"
+              />
+              <div className="p-3 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#228B3B]">
+                    {t('bestsellerTag')}
+                  </div>
+                  <div className="font-display text-xs sm:text-sm font-bold text-[#14261A] truncate">
+                    {featured2Name}
+                  </div>
+                </div>
+                <span className="text-xs font-extrabold text-[#143320] bg-[#EAF2E6] px-2.5 py-1 rounded-lg shrink-0">
+                  ₹{featured2Price}
+                </span>
               </div>
-              <div className="font-display text-sm font-bold mt-1 leading-snug">
-                {lang === 'kn' ? 'ಪ್ರೊಜೆಕ್ಟರ್ & ಸೌಂಡ್ ಸಿಸ್ಟಮ್' : 'Projector & Sound System Available'}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.34 }}
+              className="rounded-2xl bg-[#143320] text-white p-3.5 shadow-lg flex items-center justify-between gap-2"
+            >
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-[#F4C400]">
+                  3rd Floor Party Hall
+                </div>
+                <div className="font-display text-xs font-bold mt-0.5 truncate">
+                  {lang === 'kn' ? 'ಪ್ರೊಜೆಕ್ಟರ್ & ಸೌಂಡ್ ಸಿಸ್ಟಮ್' : 'Projector & Sound System'}
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => scrollTo('events')}
-                className="mt-2.5 text-left text-xs font-semibold text-[#4ADE80] hover:underline cursor-pointer"
+                className="shrink-0 text-[11px] font-bold bg-[#228B3B] hover:bg-[#1B702F] text-white px-3 py-1.5 rounded-xl cursor-pointer"
               >
-                {lang === 'kn' ? 'ಬುಕ್ ಮಾಡಿ →' : 'Book Celebration →'}
+                {lang === 'kn' ? 'ಬುಕ್' : 'Book'}
               </button>
             </motion.div>
           </div>
