@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://cafe-culture.onrender.com/api/$1"
+      "destination": "https://clever-cafe.onrender.com/api/$1"
     },
     {
       "source": "/uploads/(.*)",
-      "destination": "https://cafe-culture.onrender.com/uploads/$1"
+      "destination": "https://clever-cafe.onrender.com/uploads/$1"
     },
     {
       "source": "/(.*)",
